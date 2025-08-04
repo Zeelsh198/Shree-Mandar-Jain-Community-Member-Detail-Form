@@ -17,8 +17,12 @@ const validateDOB = yup
 
 // =================== SECTION 1 ===================
 export const basicDetailsSchema = yup.object().shape({
-  hotiNumber: yup.string().required('Hoti Number is required'),
-  fullName: yup.string().required('Full name is required'),
+  hotiNumber: yup
+    .number()
+    .typeError("Hoti Number must be a number")
+    .min(0, "Hoti Number must be 0 or greater")
+    .required("Hoti Number is required"),
+      fullName: yup.string().required('Full name is required'),
   gender: yup.string().required('Gender is required'),
   dob: validateDOB,
   bloodGroup: yup.string().required('Blood group is required'),
@@ -30,17 +34,32 @@ export const contactInfoSchema = yup.object().shape({
     .string()
     .required('Mobile number is required')
     .matches(/^[0-9]{10}$/, 'Mobile number must be 10 digits'),
+    
   altMobile: yup
     .string()
     .nullable()
     .matches(/^$|^[0-9]{10}$/, 'Alternate number must be 10 digits'),
+
   email: yup
     .string()
     .nullable()
     .email('Enter a valid email address'),
-  whatsappSame: yup.string().required('Please select Yes or No'),
-});
 
+  whatsappSame: yup
+    .string()
+    .required('Please select Yes or No'),
+
+  whatsappNumber: yup
+    .string()
+    .when('whatsappSame', {
+      is: 'No',
+      then: (schema) =>
+        schema
+          .required('WhatsApp number is required')
+          .matches(/^[0-9]{10}$/, 'WhatsApp number must be 10 digits'),
+      otherwise: (schema) => schema.notRequired(),
+    }),
+});
 // =================== SECTION 3 ===================
 export const addressSchema = yup.object().shape({
   state: yup.string().required('State is required'),
@@ -58,10 +77,10 @@ export const communityInfoSchema = yup.object().shape({
 
 // =================== SECTION 5 ===================
 export const professionalEducationSchema = yup.object().shape({
-  occupation: yup.string().required('Occupation is required'),
-  company: yup.string().required('Company/Business Name is required'),
-  industry: yup.string().required('Industry is required'),
-  education: yup.string().required('Highest Education Qualification is required'),
+  occupation: yup.string().required("Occupation is required"),
+  companyName: yup.string().required("Company/Business Name is required"),
+  industry: yup.string().required("Industry is required"),
+  education: yup.string().required("Highest Education Qualification is required"),
 });
 
 // =================== SECTION 6 ===================
