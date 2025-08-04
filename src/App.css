@@ -28,3 +28,7 @@
 .form-nav {
   @apply flex justify-center gap-5 pt-4;
 }
+
+input:hover{
+  background-color: rgb(235, 235, 235);
+}

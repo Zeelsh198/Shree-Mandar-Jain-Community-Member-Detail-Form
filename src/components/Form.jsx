@@ -21,7 +21,7 @@ import EmergencyInfo from "./EmergencyInfo";
 
 const Form = () => {
   const [section, setSection] = useState(1);
-  const [isSubmitted, setIsSubmitted] = useState(false); // NEW STATE
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const schemas = [
     basicDetailsSchema,
@@ -38,11 +38,44 @@ const Form = () => {
     trigger,
     watch,
     setValue,
+    reset,
     formState: { errors },
   } = useForm({
     resolver: yupResolver(schemas[section - 1]),
     mode: "onTouched",
   });
+
+
+  const [hotiSuggestions, setHotiSuggestions] = useState([]);
+const [hotiInputValue, setHotiInputValue] = useState("");
+
+// Simulate API call for hoti number suggestions
+const fetchHotiSuggestions = async (input) => {
+  if (!input || input.length < 2) {
+    setHotiSuggestions([]);
+    return;
+  }
+
+  try {
+    const res = await fetch(`https://your-api.com/hoti-suggestions?q=${input}`);
+    const data = await res.json();
+    setHotiSuggestions(data); // Expected: [1001, 1002, 1003...]
+  } catch (err) {
+    console.error("Failed to fetch suggestions:", err);
+    setHotiSuggestions([]);
+  }
+};
+
+const handleHotiInputChange = (value) => {
+  setHotiInputValue(value);
+  fetchHotiSuggestions(value);
+};
+
+const handleHotiSelect = (selectedValue) => {
+  setValue("hotiNumber", selectedValue);
+  setHotiInputValue(selectedValue);
+  setHotiSuggestions([]);
+};
 
   const handleNext = async () => {
     const valid = await trigger();
@@ -61,6 +94,12 @@ const Form = () => {
     setIsSubmitted(true);
   };
 
+  const handleReset = () => {
+    reset(); // Clear all form data
+    setSection(1); // Go back to first section
+    setIsSubmitted(false); // Show form again
+  };
+
   return (
     <div className="w-full p-6 md:px-10 bg-white">
       {!isSubmitted ? (
@@ -74,11 +113,16 @@ const Form = () => {
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             {section === 1 && (
-              <BasicDetails
-                register={register}
-                errors={errors}
-                onNext={handleNext}
-              />
+<BasicDetails
+  register={register}
+  errors={errors}
+  onNext={handleNext}
+  hotiValue={hotiInputValue}
+  hotiSuggestions={hotiSuggestions}
+  onHotiInputChange={handleHotiInputChange}
+  onHotiSelect={handleHotiSelect}
+/>
+
             )}
             {section === 2 && (
               <ContactInfo
@@ -133,9 +177,15 @@ const Form = () => {
       ) : (
         <div className="text-center py-20">
           <h2 className="text-6xl font-bold text-green-600 mb-4">Thank you!</h2>
-          <p className="text-gray-700 text-lg">
+          <p className="text-gray-700 text-lg mb-6">
             Your form has been successfully submitted.
           </p>
+          <button
+            onClick={handleReset}
+            className="bg-green-600 text-white px-6 py-2 rounded-md hover:bg-green-800 transition"
+          >
+            Submit another response
+          </button>
         </div>
       )}
     </div>

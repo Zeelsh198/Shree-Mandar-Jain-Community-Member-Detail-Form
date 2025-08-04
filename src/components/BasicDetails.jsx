@@ -6,7 +6,7 @@ const BasicDetails = ({ register, errors, onNext }) => (
 
     <div>
       <label className="block font-medium mb-2">1. Enter your Hoti Number <span className="text-red-500">*</span></label>
-      <input type="number" {...register('hotiNumber')}  className="form-input" placeholder="Enter your full name"/>
+      <input type="number" {...register('hotiNumber')}  className="form-input" placeholder="Enter your hoti number"/>
       {errors.hotiNumber && <p className="text-red-500 text-sm">{errors.hotiNumber.message}</p>}
     </div>
 

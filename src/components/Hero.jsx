@@ -5,8 +5,8 @@ import logo from '../assets/logo.png'; // Adjust the path if your logo is elsewh
 
 const Hero = () => {
   return (
-    <div className=" flex items-center justify-center  px-4">
-      <div className="flex flex-col md:flex-row items-center gap-6 bg-white  p-6 w-full max-w-4xl">
+    <div className=" flex   px-4">
+      <div className="flex flex-col md:flex-row items-center gap-6 bg-white  p-6 w-full justify-center">
         {/* Left: Logo */}
         <div className="w-24 h-24 md:w-32 md:h-32">
           <img
